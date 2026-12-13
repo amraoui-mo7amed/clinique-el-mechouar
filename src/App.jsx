@@ -13,7 +13,6 @@ import {
   X,
   CheckCircle2,
 } from 'lucide-react';
-import Scene3D from './components/Scene3D';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -186,8 +185,46 @@ export default function App() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 h-[420px] sm:h-[520px] lg:h-[560px]">
-            <Scene3D scrollProgress={scrollProgress} />
+          <div className="lg:col-span-6 mechouar-hero">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85, delay: 0.6 }}
+              className="rounded-3xl bg-[#151921] border border-white/10 p-8 sm:p-10 relative overflow-hidden"
+            >
+              <div className="flex items-center justify-between border-b border-white/10 pb-6">
+                <div>
+                  <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#F59E0B]">
+                    Plateau Technique · Oran
+                  </span>
+                  <div className="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
+                    Chirurgie &amp; Diagnostics
+                  </div>
+                </div>
+                <Scan className="w-7 h-7 text-[#F59E0B]" />
+              </div>
+
+              <div className="mt-6 grid sm:grid-cols-2 gap-3">
+                {[
+                  { tag: 'IMAGERIE', name: 'Scanner (TDM)' },
+                  { tag: 'RADIOLOGIE', name: 'Radiologie Numérique' },
+                  { tag: 'CHIRURGIE', name: 'Chirurgie Ambulatoire' },
+                  { tag: 'VASCULAIRE', name: 'Vasculaire Périphérique' },
+                ].map((m) => (
+                  <div key={m.name} className="rounded-2xl bg-[#0E1116] border border-white/10 p-4">
+                    <div className="text-[10px] font-mono text-[#F59E0B]">{m.tag}</div>
+                    <div className="mt-1 text-sm font-semibold text-white">{m.name}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-8 pt-5 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+                <span>44 rue Chambertin, Oran</span>
+                <a href="tel:+213561691441" className="text-[#F59E0B] font-bold hover:text-white">
+                  0561 69 14 41 →
+                </a>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
